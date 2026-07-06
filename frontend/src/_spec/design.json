@@ -1,0 +1,403 @@
+{
+  "aesthetic": "notion-inspired",
+  "layout_archetype": "sidebar-app",
+  "design_reference": "notion",
+  "fonts": {
+    "display": {
+      "family": "Notion Sans",
+      "weights": [
+        600,
+        700,
+        800
+      ]
+    },
+    "body": {
+      "family": "Notion Sans",
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    }
+  },
+  "tokens": {
+    "colors": {
+      "accent": "#3a2a99",
+      "bg": "#ffffff",
+      "border": "#e5e3df",
+      "primary": "#5645d4",
+      "scheme": "light",
+      "secondary": "#3a2a99",
+      "text": "#1a1a1a",
+      "textSecondary": "#bbb8b1"
+    },
+    "typography": {
+      "bodyFont": "Notion Sans",
+      "displayFont": "Notion Sans",
+      "fontFamily": "Inter, Roboto, Arial, sans-serif",
+      "fontType": "sans-serif"
+    },
+    "radii": {
+      "default": "lg",
+      "full": "9999px",
+      "lg": "1rem",
+      "sm": "0.25rem"
+    },
+    "shadows": {
+      "default": "md",
+      "lg": "0 8px 24px rgba(0,0,0,0.2)",
+      "md": "0 4px 12px rgba(0,0,0,0.15)",
+      "sm": "0 1px 3px rgba(0,0,0,0.1)"
+    },
+    "spacing": {
+      "2xl": "6rem",
+      "lg": "2rem",
+      "md": "1rem",
+      "sm": "0.5rem",
+      "xl": "4rem",
+      "xs": "0.25rem"
+    }
+  },
+  "shared_components": [
+    {
+      "name": "Header",
+      "path": "src/components/Header.jsx",
+      "purpose": "Top nav and global identity across all pages.",
+      "props": [
+        "isAuthenticated",
+        "studentName",
+        "photoUrl"
+      ]
+    },
+    {
+      "name": "Footer",
+      "path": "src/components/Footer.jsx",
+      "purpose": "Persistent footer for contact and legal info.",
+      "props": []
+    },
+    {
+      "name": "HeroCollegeShowcase",
+      "path": "src/components/HeroCollegeShowcase.jsx",
+      "purpose": "Catch student attention and introduce the college upfront.",
+      "props": []
+    },
+    {
+      "name": "AboutCollegeSection",
+      "path": "src/components/AboutCollegeSection.jsx",
+      "purpose": "Provide brief background and ethos.",
+      "props": []
+    },
+    {
+      "name": "CoursesOfferedGrid",
+      "path": "src/components/CoursesOfferedGrid.jsx",
+      "purpose": "Showcase available courses to prospective students.",
+      "props": []
+    },
+    {
+      "name": "CollegeFeaturesHighlights",
+      "path": "src/components/CollegeFeaturesHighlights.jsx",
+      "purpose": "Advertise key value points of the college.",
+      "props": []
+    },
+    {
+      "name": "ContactInfoSection",
+      "path": "src/components/ContactInfoSection.jsx",
+      "purpose": "Allow students to reach the college easily.",
+      "props": []
+    },
+    {
+      "name": "StudentLoginForm",
+      "path": "src/components/StudentLoginForm.jsx",
+      "purpose": "Secure login entry for students.",
+      "props": []
+    },
+    {
+      "name": "SidebarNavigation",
+      "path": "src/components/SidebarNavigation.jsx",
+      "purpose": "Quick navigation between student portal sections.",
+      "props": [
+        "currentPage"
+      ]
+    },
+    {
+      "name": "DashboardOverviewStats",
+      "path": "src/components/DashboardOverviewStats.jsx",
+      "purpose": "Provide quick overview to students after login.",
+      "props": [
+        "studentInfo",
+        "stats"
+      ]
+    },
+    {
+      "name": "UpcomingEventsStrip",
+      "path": "src/components/UpcomingEventsStrip.jsx",
+      "purpose": "Keep students aware of imminent happenings.",
+      "props": [
+        "events"
+      ]
+    },
+    {
+      "name": "FeeSummarySection",
+      "path": "src/components/FeeSummarySection.jsx",
+      "purpose": "Full overview of all student fee matters.",
+      "props": [
+        "feeStructure",
+        "paymentHistory",
+        "pendingDues",
+        "status"
+      ]
+    },
+    {
+      "name": "CoursesListSection",
+      "path": "src/components/CoursesListSection.jsx",
+      "purpose": "Student's current course and subject details.",
+      "props": [
+        "courses"
+      ]
+    },
+    {
+      "name": "AttendanceCalendarSection",
+      "path": "src/components/AttendanceCalendarSection.jsx",
+      "purpose": "Display and interact with attendance records.",
+      "props": [
+        "subjects",
+        "attendanceHistory",
+        "onMarkAttendance"
+      ]
+    },
+    {
+      "name": "StudentProfileCard",
+      "path": "src/components/StudentProfileCard.jsx",
+      "purpose": "Show personal and academic profile info.",
+      "props": [
+        "profile"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/",
+      "file": "src/pages/Home.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "HeroCollegeShowcase",
+        "AboutCollegeSection",
+        "CoursesOfferedGrid",
+        "CollegeFeaturesHighlights",
+        "ContactInfoSection"
+      ],
+      "layout_plan": [
+        {
+          "section": "shell",
+          "composition": "Persistent left sidebar/rail navigation + a main content panel — an app shell, NOT a centered marketing column."
+        },
+        {
+          "section": "hero-panel",
+          "composition": "Main-panel hero: headline + primary action beside a dashboard/product preview card."
+        },
+        {
+          "section": "feature-grid",
+          "composition": "Bento-style tiles inside the content panel (unequal sizes)."
+        },
+        {
+          "section": "cta",
+          "composition": "Inline CTA card pinned within the content panel."
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "route": "/login",
+      "file": "src/pages/Login.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "StudentLoginForm"
+      ],
+      "layout_plan": [
+        {
+          "section": "intro",
+          "composition": "Page header composed in the sidebar-app style — title + short intro, NOT a generic centered banner."
+        },
+        {
+          "section": "content",
+          "composition": "Primary content for Secure student authentication entry point., laid out per the sidebar-app archetype (varied sections, no uniform 3-card grid)."
+        },
+        {
+          "section": "cta",
+          "composition": "Closing CTA band consistent with the home page."
+        }
+      ]
+    },
+    {
+      "name": "StudentDashboard",
+      "route": "/dashboard",
+      "file": "src/pages/StudentDashboard.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "SidebarNavigation",
+        "DashboardOverviewStats",
+        "UpcomingEventsStrip"
+      ],
+      "layout_plan": [
+        {
+          "section": "intro",
+          "composition": "Page header composed in the sidebar-app style — title + short intro, NOT a generic centered banner."
+        },
+        {
+          "section": "content",
+          "composition": "Primary content for Give students an all-in-one portal after login., laid out per the sidebar-app archetype (varied sections, no uniform 3-card grid)."
+        },
+        {
+          "section": "cta",
+          "composition": "Closing CTA band consistent with the home page."
+        }
+      ]
+    },
+    {
+      "name": "FeesPage",
+      "route": "/fees",
+      "file": "src/pages/FeesPage.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "SidebarNavigation",
+        "FeeSummarySection"
+      ],
+      "layout_plan": [
+        {
+          "section": "intro",
+          "composition": "Page header composed in the sidebar-app style — title + short intro, NOT a generic centered banner."
+        },
+        {
+          "section": "content",
+          "composition": "Primary content for All fee-related data and receipts for the student., laid out per the sidebar-app archetype (varied sections, no uniform 3-card grid)."
+        },
+        {
+          "section": "cta",
+          "composition": "Closing CTA band consistent with the home page."
+        }
+      ]
+    },
+    {
+      "name": "CoursesPage",
+      "route": "/courses",
+      "file": "src/pages/CoursesPage.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "SidebarNavigation",
+        "CoursesListSection"
+      ],
+      "layout_plan": [
+        {
+          "section": "intro",
+          "composition": "Page header composed in the sidebar-app style — title + short intro, NOT a generic centered banner."
+        },
+        {
+          "section": "content",
+          "composition": "Primary content for Academic details, classes, and faculty for students., laid out per the sidebar-app archetype (varied sections, no uniform 3-card grid)."
+        },
+        {
+          "section": "cta",
+          "composition": "Closing CTA band consistent with the home page."
+        }
+      ]
+    },
+    {
+      "name": "AttendancePage",
+      "route": "/attendance",
+      "file": "src/pages/AttendancePage.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "SidebarNavigation",
+        "AttendanceCalendarSection"
+      ],
+      "layout_plan": [
+        {
+          "section": "intro",
+          "composition": "Page header composed in the sidebar-app style — title + short intro, NOT a generic centered banner."
+        },
+        {
+          "section": "content",
+          "composition": "Primary content for Track and manage subject attendance., laid out per the sidebar-app archetype (varied sections, no uniform 3-card grid)."
+        },
+        {
+          "section": "cta",
+          "composition": "Closing CTA band consistent with the home page."
+        }
+      ]
+    },
+    {
+      "name": "ProfilePage",
+      "route": "/profile",
+      "file": "src/pages/ProfilePage.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "SidebarNavigation",
+        "StudentProfileCard"
+      ],
+      "layout_plan": [
+        {
+          "section": "intro",
+          "composition": "Page header composed in the sidebar-app style — title + short intro, NOT a generic centered banner."
+        },
+        {
+          "section": "content",
+          "composition": "Primary content for My account details for the student., laid out per the sidebar-app archetype (varied sections, no uniform 3-card grid)."
+        },
+        {
+          "section": "cta",
+          "composition": "Closing CTA band consistent with the home page."
+        }
+      ]
+    }
+  ],
+  "nav_links": [
+    {
+      "label": "Home",
+      "route": "/"
+    },
+    {
+      "label": "Courses",
+      "route": "/#courses"
+    },
+    {
+      "label": "Features",
+      "route": "/#features"
+    },
+    {
+      "label": "Contact",
+      "route": "/#contact"
+    },
+    {
+      "label": "Student Login",
+      "route": "/login"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "Courses",
+      "route": "/#courses"
+    },
+    {
+      "label": "Contact",
+      "route": "/#contact"
+    },
+    {
+      "label": "Student Login",
+      "route": "/login"
+    }
+  ],
+  "primary_cta": {
+    "label": "Get Started",
+    "target_route": "/login"
+  },
+  "auth_pattern": "page",
+  "notes": "TYPOGRAPHY (from the notion design system — use these EXACT family stacks as the CSS font-family; apply via inline style fontFamily or a Tailwind arbitrary value): display \"Notion Sans\" for headings/hero, body \"Notion Sans\" for body/labels. These are proprietary/system fonts — do NOT add a Google Fonts \u003clink\u003e; the system fallback baked into the stack is intentional and correct. Never substitute a serif.\n\nDesign DNA: Professional educational palette with deep blue and white, sharp contrast, rounded large borders, clean sans-serif headings, readable layouts, strong visual hierarchy. Buttons and highlights use college blue (#0ea5e9) with hover/active states. No glass or neon effects; crisp, authoritative feel throughout. Use moderate box-shadows under cards and fixed elements. White backgrounds, moderate padding, visible separation between sections.. Animation: subtle-fade-in, slight card pop, smooth transitions on hover. Interaction: all controls accessible, large hitboxes, focus outlines, cursor-pointer, responsive transitions. Color scheme: light.\n\nLAYOUT ARCHETYPE: sidebar-app — build each page from its layout_plan; do NOT collapse into a centered hero followed by a uniform 3-card grid and footer. A card grid, if used, is at most ONE section among differently-composed sections.\n\nREFERENCE DESIGN SYSTEM: notion — this is THIS project's design system. USE its palette (tokens.colors above are taken from it) and its font stacks. DISTILL its component treatments (buttons, cards, nav), type scale + tracking, spacing rhythm, and depth/shadow system, and match its level of polish. Do NOT fall back to generic defaults (raw Tailwind gray text, #3B82F6 blue, system fonts) or invent an unrelated purple/dark theme. Brief follows:\n\n---\nversion: alpha\nname: Notion-design-analysis\ndescription: Notion presents itself as the all-in-one workspace through a confident, illustration-rich brand voice — anchored by a deep navy hero band ({colors.brand-navy}) decorated with brand-colored sticky-note dots and mesh wire illustrations, a signature purple pill primary CTA ({colors.primary}), and a rich palette of pastel-tinted feature cards that echo the colorful database properties of the live product. The system uses a Notion-Sans (Inter-based) typeface across every UI surface, anchors a 4-tier pricing comparison (Free / Plus / Business / Enterprise), and presents the live workspace UI mockup directly inside the hero band. Coverage spans homepage, Enterprise, Product AI, Product Agents, Startups, and Pricing surfaces.\n\ncolors:\n  primary: \"#5645d4\"\n  primary-pressed: \"#4534b3\"\n  primary-deep: \"#3a2a99\"\n  on-primary: \"#ffffff\"\n  brand-navy: \"#0a1530\"\n  brand-navy-deep: \"#070f24\"\n  brand-navy-mid: \"#1a2a52\"\n  link-blue: \"#0075de\"\n  link-blue-pressed: \"#005bab\"\n  brand-orange: \"#dd5b00\"\n  brand-orange-deep: \"#793400\"\n  brand-pink: \"#ff64c8\"\n  brand-pink-deep: \"#a02e6d\"\n  brand-purple: \"#7b3ff2\"\n  brand-purple-300: \"#d6b6f6\"\n  brand-purple-800: \"#391c57\"\n  brand-teal: \"#2a9d99\"\n  brand-green: \"#1aae39\"\n  brand-yellow: \"#f5d75e\"\n  brand-brown: \"#523410\"\n  card-tint-peach: \"#ffe8d4\"\n  card-tint-rose: \"#fde0ec\"\n  card-tint-mint: \"#d9f3e1\"\n  card-tint-lavender: \"#e6e0f5\"\n  card-tint-sky: \"#dcecfa\"\n  card-tint-yellow: \"#fef7d6\"\n  card-tint-yellow-bold: \"#f9e79f\"\n  card-tint-cream: \"#f8f5e8\"\n  card-tint-gray: \"#f0eeec\"\n  canvas: \"#ffffff\"\n  surface: \"#f6f5f4\"\n  surface-soft: \"#fafaf9\"\n  hairline: \"#e5e3df\"\n  hairline-soft: \"#ede9e4\"\n  hairline-strong: \"#c8c4be\"\n  ink-deep: \"#000000\"\n  ink: \"#1a1a1a\"\n  charcoal: \"#37352f\"\n  slate: \"#5d5b54\"\n  steel: \"#787671\"\n  stone: \"#a4a097\"\n  muted: \"#bbb8b1\"\n  on-dark: \"#ffffff\"\n  on-dark-muted: \"#a4a097\"\n  semantic-success: \"#1aae39\"\n  semantic-warning: \"#dd5b00\"\n  semantic-error: \"#e03131\"\n\ntypography:\n  hero-display:\n    fontFamily: Notion Sans\n    fontSize: 80px\n    fontWeight: 600\n    lineHeight: 1.05\n    letterSpacing: -2px\n  display-lg:\n    fontFamily: Notion Sans\n    fontSize: 56px\n    fontWeight: 600\n    lineHeight: 1.10\n    letterSpacing: -1px\n  heading-1:\n    fontFamily: Notion Sans\n    fontSize: 48px\n    fontWeight: 600\n    lineHeight: 1.15\n    letterSpacing: -0.5px\n  heading-2:\n    fontFamily: Notion Sans\n    fontSize: 36px\n    fontWeight: 600\n    lineHeight: 1.20\n    letterSpacing: -0.5px\n  heading-3:\n    fontFamily: Notion Sans\n    fontSize: 28px\n    fontWeight: 600\n    lineHeight: 1.25\n  heading-4:\n    fontFamily: Notion Sans\n    fontSize: 22px\n    fontWeight: 600\n    lineHeight: 1.30\n  heading-5:\n    fontFamily: Notion Sans\n    fontSize: 18px\n    fontWeight: 600\n    lineHeight: 1.40\n  subtitle:\n    fontFamily: Notion Sans\n    fontSize: 18px\n    fontWeight: 400\n    lineHeight: 1.50\n  body-md:\n    fontFamily: Notion Sans\n    fontSize: 16px\n    fontWeight: 400\n    lineHeight: 1.55\n  body-md-medium:\n    fontFamily: Notion Sans\n    fontSize: 16px\n    fontWeight: 500\n    lineHeight: 1.55\n  body-sm:\n    fontFamily: Notion Sans\n    fontSize: 14px\n    fontWeight: 400\n    lineHeight: 1.50\n  body-sm-medium:\n    fontFamily: Notion Sans\n    fontSize: 14px\n    fontWeight: 500\n    lineHeight: 1.50\n  caption:\n    fontFamily: Notion Sans\n    fontSize: 13px\n    fontWeight: 400\n    lineHeight: 1.40\n  caption-bold:\n    fontFamily: Notion Sans\n    fontSize: 13px\n    fontWeight: 600\n    lineHeight: 1.40\n  micro:\n    fontFamily: Notion Sans\n    fontSize: 12px\n    fontWeight: 500\n    lineHeight: 1.40\n  micro-uppercase:\n    fontFamily: Notion Sans\n    fontSize: 11px\n    fontWeight: 600\n    lineHeight: 1.40\n    letterSpacing: 1px\n  button-md:\n    fontFamily: Notion Sans\n    fontSize: 14px\n    fontWeight: 500\n    lineHeight: 1.30\n\nrounded:\n  xs: 4px\n  sm: 6px\n  md: 8px\n  lg: 12px\n  xl: 16px\n  xxl: 20px\n  xxxl: 24px\n  full: 9999px\n\nspacing:\n  xxs: 4px\n  xs: 8px\n  sm: 12px\n  md: 16px\n  lg: 20px\n  xl: 24px\n  xxl: 32px\n  xxxl: 40px\n  section-sm: 48px\n  section: 64px\n  section-lg: 96px\n  hero: 120px\n\ncomponents:\n  button-primary:\n    backgroundColor: \"{colors.primary}\"\n    textColor: \"{colors.on-primary}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.md}\"\n    padding: \"10px 18px\"\n  button-primary-pressed:\n    backgroundColor: \"{colors.primary-pressed}\"\n    textColor: \"{colors.on-primary}\"\n  button-primary-disabled:\n    backgroundColor: \"{colors.hairline}\"\n    textColor: \"{colors.muted}\"\n  button-dark:\n    backgroundColor: \"{colors.ink-deep}\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.md}\"\n    padding: \"10px 18px\"\n  button-secondary:\n    backgroundColor: \"transparent\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.md}\"\n    padding: \"10px 18px\"\n    border: \"1px solid {colors.hairline-strong}\"\n  button-on-dark:\n    backgroundColor: \"{colors.on-dark}\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.md}\"\n    padding: \"10px 18px\"\n  button-secondary-on-dark:\n    backgroundColor: \"transparent\"\n    textColor: \"{colors.on-dark}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.md}\"\n    padding: \"10px 18px\"\n    border: \"1px solid {colors.on-dark-muted}\"\n  button-ghost:\n    backgroundColor: \"transparent\"\n    textColor: \"{colors.ink}\"\n    typography: \"{typography.button-md}\"\n    rounded: \"{rounded.sm}\"\n    padding: \"8px 12px\"\n  button-link:\n    backgroundColor: \"transparent\"\n    textColor: \"{colors.link-blue}\"\n    typography: \"{typography.body-sm-medium}\"\n    padding: \"0\"\n  card-base:\n    backgroundColor: \"{colors.canvas}\"\n    rounded: \"{rounded.lg}\"\n    padding: \"{spacing.xl}\"\n    border: \"1px solid {colors.hairline}\"\n  card-feature:\n    backgroundColor: \"{colors.canvas}\"\n    rounded: \"{rounded.lg}\"\n    padding: \"{spacing.xxl}\"\n    border: \"1px solid {colors.hairline}\"\n  card-feature-yellow-bold:\n    backgroundColor: \"{colors.card-tint-yellow-bold}\"\n    textColor: \"{colors.charcoal}\"\n    rounded: \"{rounded.lg}\"\n    padding: \"{spacing.xxl}\"\n  card-feature-peach:\n    backgroundColor: \"{colors.card-tint-peach}\"\n    textColor: \"{colors.charcoal}\"\n    rounded: \"{rounded.lg}\"\n    padding: \"{spacing.xxl}\"\n  card-feature-rose:\n    backgroundColor: \"{colors.card-tint-rose}\"\n    textColor: \"{colors.charcoal}\"\n    rounded: \"{rounded.lg}\"\n    padding: \"{spacing.xxl}\"\n  card-feature-mint:\n    backgroundColor: \"{colors.card-tint-mint}\"\n    textColor: \"{colors.charcoal}\"\n    rounded: \"{rounded.lg}\"\n    padding: \"{spacing.xxl}\"\n  card-feature-sky:\n    backgroundColor: \"{colors.card-tint-sky}\"\n    textColor: \"{colors.charcoal}\"\n    rounded: \"{rounded.lg}\"\n    padding: \"{spacing.xxl}\"\n  card-feature-lavender:\n    backgroundColor: \"{colors.card-tint-lavender}\"\n    textColor: \"{colors.charcoal}\"\n    rounded: \"{rounded.lg}\"\n    padding: \"{spacing.xx\n…(brief truncated)\n"
+}

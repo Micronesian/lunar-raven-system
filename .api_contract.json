@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "GET",
+      "path": "/api/student/dashboard",
+      "auth": true,
+      "purpose": "Fetch personalized dashboard data for the logged-in student including name, enrollment number, course, semester, attendance %, fees due, and upcoming events.",
+      "request_body": "N/A",
+      "response": "{ \"name\": string, \"enrollment_number\": string, \"course\": string, \"semester\": string, \"attendance_percentage\": float, \"fees_due\": float, \"upcoming_events\": [ { \"event_name\": string, \"date\": string } ] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student/fees",
+      "auth": true,
+      "purpose": "Returns the student's fee structure, payment history, pending dues, and current payment status.",
+      "request_body": "N/A",
+      "response": "{ \"fee_structure\": [{ \"type\": string, \"amount\": float }], \"payment_history\": [{ \"date\": string, \"amount\": float, \"receipt_url\": string, \"status\": string }], \"pending_dues\": float, \"status\": \"paid\"|\"unpaid\"|\"partial\" }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student/courses",
+      "auth": true,
+      "purpose": "Get all courses the student is enrolled in, details, subjects, faculty, and schedule.",
+      "request_body": "N/A",
+      "response": "{ \"courses\": [{ \"course_name\": string, \"subjects\": [{ \"name\": string, \"faculty\": string, \"schedule\": string }] }] }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student/attendance",
+      "auth": true,
+      "purpose": "Fetch attendance summary and history per subject, including percentage per subject and detailed logs.",
+      "request_body": "N/A",
+      "response": "{ \"subjects\": [{ \"name\": string, \"attendance_percentage\": float, \"history\": [{ \"date\": string, \"status\": \"present\"|\"absent\"|\"leave\" }] }], \"calendar\": { \"YYYY-MM\": [{ \"date\": string, \"status\": string }] } }"
+    },
+    {
+      "method": "POST",
+      "path": "/api/student/attendance/mark",
+      "auth": true,
+      "purpose": "Allows the student to mark self-attendance for a subject where eligible.",
+      "request_body": "{ \"subject_id\": integer, \"date\": string }",
+      "response": "{ \"success\": boolean, \"current_status\": string }"
+    },
+    {
+      "method": "GET",
+      "path": "/api/student/profile",
+      "auth": true,
+      "purpose": "Get personal and academic profile details for the logged-in student.",
+      "request_body": "N/A",
+      "response": "{ \"name\": string, \"enrollment_number\": string, \"photo_url\": string, \"dob\": string, \"email\": string, \"phone\": string, \"address\": string, \"course\": string, \"semester\": string }"
+    }
+  ]
+}

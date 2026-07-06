@@ -1,0 +1,709 @@
+{
+  "project_metadata": {
+    "project_name": "college-management-plus",
+    "project_category": "Education Platform",
+    "description": "A clean and professional student portal for Oxford Business College Patna with homepage, secure student login, personalized dashboard, attendance, courses, fees, and profile management.",
+    "core_purpose": "Provide Oxford Business College Patna students a centralized, digital self-service portal for academics, attendance, fees, and college info.",
+    "target_audience": "Students of Oxford Business College Patna",
+    "key_features": [
+      "Modern homepage with branding, courses, features, and contact info",
+      "Secure student login using ID and password",
+      "Personalized dashboard with stats and upcoming events",
+      "Comprehensive fees section: structure, history, dues and receipts",
+      "Courses with subjects, faculty, and schedule info",
+      "Interactive attendance tracking and marking",
+      "Profile page with academic and personal details"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Welcome prospective students and guide current students to login.",
+        "description": "Landing page using wide layout. Hero section at top (photo left, college info right on desktop), followed by About section, Courses Grid, Features Highlights, and Contact Info component. Footer at bottom. Navigation header always visible.",
+        "sections": [
+          "HeroCollegeShowcase",
+          "AboutCollegeSection",
+          "CoursesOfferedGrid",
+          "CollegeFeaturesHighlights",
+          "ContactInfoSection"
+        ],
+        "content_notes": "Homepage for Oxford Business College Patna. Contains hero branding, about section, courses grid, feature strip, contact info, and a student login CTA. Clean, blue-accented visuals with white space. No user authentication required.",
+        "data_needs": [],
+        "is_protected": false
+      },
+      {
+        "page_name": "Login",
+        "route": "/login",
+        "show_in_nav": false,
+        "nav_order": 2,
+        "purpose": "Secure student authentication entry point.",
+        "description": "Full viewport layout. Header at top, StudentLoginForm component centered (card with blue buttons). Footer at bottom.",
+        "sections": [
+          "StudentLoginForm"
+        ],
+        "content_notes": "Student login page for all enrolled students. Clean form centered on page, requests student ID and password. After login, redirect to personalized student dashboard. Shows error if invalid login.",
+        "data_needs": [],
+        "is_protected": false
+      },
+      {
+        "page_name": "StudentDashboard",
+        "route": "/dashboard",
+        "show_in_nav": false,
+        "nav_order": 3,
+        "purpose": "Give students an all-in-one portal after login.",
+        "description": "Split layout: SidebarNavigation on the left, main dashboard content (DashboardOverviewStats, UpcomingEventsStrip) on right. Header at top. Responsive to mobile with sidebar collapsing.",
+        "sections": [
+          "SidebarNavigation",
+          "DashboardOverviewStats",
+          "UpcomingEventsStrip"
+        ],
+        "content_notes": "Personalized dashboard visible after login. Sidebar navigation left, main area shows greeting (student name), enrollment, course, semester, key stats (attendance percentage, total fees due, next upcoming event), and event highlights.",
+        "data_needs": [
+          "/api/student/dashboard"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "FeesPage",
+        "route": "/fees",
+        "show_in_nav": false,
+        "nav_order": 4,
+        "purpose": "All fee-related data and receipts for the student.",
+        "description": "Layout with SidebarNavigation left; main area uses FeeSummarySection. Header and footer present. Consistent blue accents.",
+        "sections": [
+          "SidebarNavigation",
+          "FeeSummarySection"
+        ],
+        "content_notes": "View all current and historical fee information. Sidebar for navigation. Shows detailed structure, payment timeline, due summary, and receipt download options.",
+        "data_needs": [
+          "/api/student/fees"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "CoursesPage",
+        "route": "/courses",
+        "show_in_nav": false,
+        "nav_order": 5,
+        "purpose": "Academic details, classes, and faculty for students.",
+        "description": "SidebarNavigation for left navigation. CoursesListSection in main area. Blue highlights, white backgrounds, responsive stack.",
+        "sections": [
+          "SidebarNavigation",
+          "CoursesListSection"
+        ],
+        "content_notes": "Shows all courses the student is in, with details, subjects, faculty, and timetable. Sidebar for navigation.",
+        "data_needs": [
+          "/api/student/courses"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "AttendancePage",
+        "route": "/attendance",
+        "show_in_nav": false,
+        "nav_order": 6,
+        "purpose": "Track and manage subject attendance.",
+        "description": "Sidebar on the left, AttendanceCalendarSection on right. Header at top for session and student info. Consistent professional palette.",
+        "sections": [
+          "SidebarNavigation",
+          "AttendanceCalendarSection"
+        ],
+        "content_notes": "Attendance record page—subject picker, calendar view, per-subject stats, option to mark attendance if eligible. Sidebar for navigation.",
+        "data_needs": [
+          "/api/student/attendance",
+          "/api/student/attendance/mark"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "ProfilePage",
+        "route": "/profile",
+        "show_in_nav": false,
+        "nav_order": 7,
+        "purpose": "My account details for the student.",
+        "description": "SidebarNavigation on left; StudentProfileCard in main pane. Profile info clear and easily referenced. Blue borders and accents.",
+        "sections": [
+          "SidebarNavigation",
+          "StudentProfileCard"
+        ],
+        "content_notes": "Student's own profile details, editable picture, personal and academic details. Sidebar for navigation.",
+        "data_needs": [
+          "/api/student/profile"
+        ],
+        "is_protected": true
+      }
+    ],
+    "navigation": {
+      "type": "horizontal",
+      "position": "top",
+      "style": "header-bar",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Home",
+          "route": "/"
+        },
+        {
+          "label": "Courses",
+          "route": "/#courses"
+        },
+        {
+          "label": "Features",
+          "route": "/#features"
+        },
+        {
+          "label": "Contact",
+          "route": "/#contact"
+        },
+        {
+          "label": "Student Login",
+          "route": "/login"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "Professional educational palette with deep blue and white, sharp contrast, rounded large borders, clean sans-serif headings, readable layouts, strong visual hierarchy. Buttons and highlights use college blue (#0ea5e9) with hover/active states. No glass or neon effects; crisp, authoritative feel throughout. Use moderate box-shadows under cards and fixed elements. White backgrounds, moderate padding, visible separation between sections.",
+      "color_scheme": "light",
+      "primary_color": "#0ea5e9",
+      "secondary_color": "#2563eb",
+      "accent_color": "#0ea5e9",
+      "font_family": "Inter, Roboto, Arial, sans-serif",
+      "font_type": "sans-serif",
+      "border_radius": "lg",
+      "shadow_style": "md",
+      "animation_style": "subtle-fade-in, slight card pop, smooth transitions on hover",
+      "interaction_style": "all controls accessible, large hitboxes, focus outlines, cursor-pointer, responsive transitions"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "layout",
+        "description": "Fixed top navigation bar with the Oxford Business College Patna logo left-aligned, prominent college name, and navigation links (Home, Courses, Features, Contact, Login). White background, drop shadow for separation. Buttons use the college's primary blue. Responsive collapse to hamburger on mobile. On dashboard pages, displays the logged-in student's name and avatar with a dropdown for 'Profile' and 'Logout'.",
+        "used_on": [
+          "Home",
+          "Login",
+          "StudentDashboard",
+          "FeesPage",
+          "CoursesPage",
+          "AttendancePage",
+          "ProfilePage"
+        ],
+        "purpose": "Top nav and global identity across all pages.",
+        "props": [
+          "isAuthenticated",
+          "studentName",
+          "photoUrl"
+        ]
+      },
+      {
+        "component_name": "Footer",
+        "type": "layout",
+        "description": "Full-width bottom bar with college address, contact info, copyright, and quick links. Muted blue background, white text, moderate spacing.",
+        "used_on": [
+          "Home",
+          "Login",
+          "StudentDashboard",
+          "FeesPage",
+          "CoursesPage",
+          "AttendancePage",
+          "ProfilePage"
+        ],
+        "purpose": "Persistent footer for contact and legal info.",
+        "props": []
+      },
+      {
+        "component_name": "HeroCollegeShowcase",
+        "type": "section",
+        "description": "Large hero section with crisp photograph (college entrance or academic setting), Oxford Business College Patna prominently overlaid, tagline beneath, and a primary CTA button 'Student Login'. Left-aligned text and right image on desktop, stacked on mobile. Deep blue overlay for readable text. Subtle motion on CTA.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Catch student attention and introduce the college upfront.",
+        "props": []
+      },
+      {
+        "component_name": "AboutCollegeSection",
+        "type": "section",
+        "description": "A concise about section below the hero. Two-column layout desktop, stacked mobile. Left: mission and legacy of Oxford Business College Patna, location highlight. Right: bulleted values with checkmark icons, professional blue tone icons.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Provide brief background and ethos.",
+        "props": []
+      },
+      {
+        "component_name": "CoursesOfferedGrid",
+        "type": "section",
+        "description": "Tiled grid showing all major courses (e.g., BBA, B.Com, MBA); each tile shows course name, duration, short description, and a stylized icon. Subtle hover elevation, crisp blue/white contrast.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Showcase available courses to prospective students.",
+        "props": []
+      },
+      {
+        "component_name": "CollegeFeaturesHighlights",
+        "type": "section",
+        "description": "Horizontal feature strip with cards for highlights: Experienced Faculty, Modern Classrooms, Placement Assistance, Library, etc. Each feature uses a distinct icon and title. Light blue background, moderate spacing.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Advertise key value points of the college.",
+        "props": []
+      },
+      {
+        "component_name": "ContactInfoSection",
+        "type": "section",
+        "description": "Boxed section with college address, email, phone, embedded Google Map, and contact hours. Two-column on desktop, stacked mobile. Prominent 'Contact Us' email link.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Allow students to reach the college easily.",
+        "props": []
+      },
+      {
+        "component_name": "StudentLoginForm",
+        "type": "form",
+        "description": "Centered card with student ID and password fields, Oxford blue primary login button, subtle form shadow, 'Forgot Password' link below. Responsive design, crisp error messages, shows loading spinner during login. Keyboard-accessible, auto-focus on first field.",
+        "used_on": [
+          "Login"
+        ],
+        "purpose": "Secure login entry for students.",
+        "props": []
+      },
+      {
+        "component_name": "SidebarNavigation",
+        "type": "navigation",
+        "description": "Vertical sidebar sticking left of dashboard pages. Blue background, white icons and text. Sections: Dashboard, Fees, Courses, Attendance, Profile, and Logout at the bottom. Collapsible to icons-only on smaller screens. Shows active page highlight.",
+        "used_on": [
+          "StudentDashboard",
+          "FeesPage",
+          "CoursesPage",
+          "AttendancePage",
+          "ProfilePage"
+        ],
+        "purpose": "Quick navigation between student portal sections.",
+        "props": [
+          "currentPage"
+        ]
+      },
+      {
+        "component_name": "DashboardOverviewStats",
+        "type": "section",
+        "description": "Section with a greeting (name, enrollment), main course and semester. Four stat cards in a responsive grid: current attendance %, total fees due, summary of payment status, and next event (name, date). Cards have blue/white contrast and subtle hover.",
+        "used_on": [
+          "StudentDashboard"
+        ],
+        "purpose": "Provide quick overview to students after login.",
+        "props": [
+          "studentInfo",
+          "stats"
+        ]
+      },
+      {
+        "component_name": "UpcomingEventsStrip",
+        "type": "section",
+        "description": "Horizontal scroll area listing upcoming events with icons, event name, and date. Card-like items, light blue background.",
+        "used_on": [
+          "StudentDashboard"
+        ],
+        "purpose": "Keep students aware of imminent happenings.",
+        "props": [
+          "events"
+        ]
+      },
+      {
+        "component_name": "FeeSummarySection",
+        "type": "section",
+        "description": "Table displaying detailed fee items (type, amount), overall structure at the top. Timeline of payments made, status chips (paid/unpaid/partial), and buttons to download receipts as PDF. Blue callout for total due, clean spacing.",
+        "used_on": [
+          "FeesPage"
+        ],
+        "purpose": "Full overview of all student fee matters.",
+        "props": [
+          "feeStructure",
+          "paymentHistory",
+          "pendingDues",
+          "status"
+        ]
+      },
+      {
+        "component_name": "CoursesListSection",
+        "type": "section",
+        "description": "Card/accordion list for enrolled courses with course name, syllabus link, faculty name, and class schedule. Each card expands to list all subjects within the course, with faculty for each.",
+        "used_on": [
+          "CoursesPage"
+        ],
+        "purpose": "Student's current course and subject details.",
+        "props": [
+          "courses"
+        ]
+      },
+      {
+        "component_name": "AttendanceCalendarSection",
+        "type": "section",
+        "description": "Subject picker at top, then a calendar view showing color-coded attendance (present/absent/leave) for each day. Below: Table of individual entries, with date, subject, and status. If eligible, includes a button to mark today's attendance.",
+        "used_on": [
+          "AttendancePage"
+        ],
+        "purpose": "Display and interact with attendance records.",
+        "props": [
+          "subjects",
+          "attendanceHistory",
+          "onMarkAttendance"
+        ]
+      },
+      {
+        "component_name": "StudentProfileCard",
+        "type": "section",
+        "description": "Vertical card with student's photo (placeholder or uploaded), name, enrollment number, course, semester, email, phone, address, DOB. Editable icon for mobile/email, crisp layout, white background, blue accent border.",
+        "used_on": [
+          "ProfilePage"
+        ],
+        "purpose": "Show personal and academic profile info.",
+        "props": [
+          "profile"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": true,
+      "max_width": "1280px",
+      "spacing": "md",
+      "footer_links": [
+        {
+          "label": "Courses",
+          "route": "/#courses"
+        },
+        {
+          "label": "Contact",
+          "route": "/#contact"
+        },
+        {
+          "label": "Student Login",
+          "route": "/login"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/student/dashboard",
+        "method": "GET",
+        "purpose": "Fetch personalized dashboard data for the logged-in student including name, enrollment number, course, semester, attendance %, fees due, and upcoming events.",
+        "request_body": "N/A",
+        "response": "{ \"name\": string, \"enrollment_number\": string, \"course\": string, \"semester\": string, \"attendance_percentage\": float, \"fees_due\": float, \"upcoming_events\": [ { \"event_name\": string, \"date\": string } ] }",
+        "auth": true,
+        "used_by": [
+          "StudentDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/student/fees",
+        "method": "GET",
+        "purpose": "Returns the student's fee structure, payment history, pending dues, and current payment status.",
+        "request_body": "N/A",
+        "response": "{ \"fee_structure\": [{ \"type\": string, \"amount\": float }], \"payment_history\": [{ \"date\": string, \"amount\": float, \"receipt_url\": string, \"status\": string }], \"pending_dues\": float, \"status\": \"paid\"|\"unpaid\"|\"partial\" }",
+        "auth": true,
+        "used_by": [
+          "FeesPage"
+        ]
+      },
+      {
+        "endpoint": "/api/student/courses",
+        "method": "GET",
+        "purpose": "Get all courses the student is enrolled in, details, subjects, faculty, and schedule.",
+        "request_body": "N/A",
+        "response": "{ \"courses\": [{ \"course_name\": string, \"subjects\": [{ \"name\": string, \"faculty\": string, \"schedule\": string }] }] }",
+        "auth": true,
+        "used_by": [
+          "CoursesPage"
+        ]
+      },
+      {
+        "endpoint": "/api/student/attendance",
+        "method": "GET",
+        "purpose": "Fetch attendance summary and history per subject, including percentage per subject and detailed logs.",
+        "request_body": "N/A",
+        "response": "{ \"subjects\": [{ \"name\": string, \"attendance_percentage\": float, \"history\": [{ \"date\": string, \"status\": \"present\"|\"absent\"|\"leave\" }] }], \"calendar\": { \"YYYY-MM\": [{ \"date\": string, \"status\": string }] } }",
+        "auth": true,
+        "used_by": [
+          "AttendancePage"
+        ]
+      },
+      {
+        "endpoint": "/api/student/attendance/mark",
+        "method": "POST",
+        "purpose": "Allows the student to mark self-attendance for a subject where eligible.",
+        "request_body": "{ \"subject_id\": integer, \"date\": string }",
+        "response": "{ \"success\": boolean, \"current_status\": string }",
+        "auth": true,
+        "used_by": [
+          "AttendancePage"
+        ]
+      },
+      {
+        "endpoint": "/api/student/profile",
+        "method": "GET",
+        "purpose": "Get personal and academic profile details for the logged-in student.",
+        "request_body": "N/A",
+        "response": "{ \"name\": string, \"enrollment_number\": string, \"photo_url\": string, \"dob\": string, \"email\": string, \"phone\": string, \"address\": string, \"course\": string, \"semester\": string }",
+        "auth": true,
+        "used_by": [
+          "ProfilePage"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "Student",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "student_id",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "password_hash",
+              "type": "string"
+            },
+            {
+              "name": "enrollment_number",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "phone",
+              "type": "string"
+            },
+            {
+              "name": "address",
+              "type": "string"
+            },
+            {
+              "name": "dob",
+              "type": "string"
+            },
+            {
+              "name": "photo_url",
+              "type": "string"
+            },
+            {
+              "name": "course",
+              "type": "string"
+            },
+            {
+              "name": "semester",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "student_id",
+            "enrollment_number"
+          ]
+        },
+        {
+          "model_name": "FeePayment",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "student_id",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "amount",
+              "type": "float"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "type": "string"
+            },
+            {
+              "name": "receipt_url",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "student_id",
+            "status"
+          ]
+        },
+        {
+          "model_name": "Course",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "course_name",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "course_name"
+          ]
+        },
+        {
+          "model_name": "Subject",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "course_id",
+              "type": "uint"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "faculty",
+              "type": "string"
+            },
+            {
+              "name": "schedule",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "course_id",
+            "name"
+          ]
+        },
+        {
+          "model_name": "Attendance",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "student_id",
+              "type": "string"
+            },
+            {
+              "name": "subject_id",
+              "type": "uint"
+            },
+            {
+              "name": "date",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "student_id",
+            "subject_id",
+            "date"
+          ]
+        },
+        {
+          "model_name": "Event",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "event_name",
+              "type": "string"
+            },
+            {
+              "name": "date",
+              "type": "string"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "date"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "UsernamePassword",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": true,
+      "types": [
+        "image/jpeg",
+        "image/png"
+      ],
+      "max_size": "10MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS v4",
+      "state_management": "React Context/Reducer",
+      "animation": "subtle transitions, card pop, fade-in",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "react-router-dom",
+        "tailwindcss@4",
+        "framer-motion"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "internal/auth (username/password Student login)",
+      "dependencies": [
+        "github.com/gin-gonic/gin",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres"
+      ]
+    }
+  }
+}
